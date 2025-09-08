@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase Admin</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav id="sidebarMenu" class="d-lg-block bg-dark sidebar collapse position-fixed h-100">
+        <div class="list-group list-group-flush mx-3 mt-4">
+            <a href="#" class="list-group-item list-group-item-action py-2 ripple active" id="navDashboard">
+                <i class="bi bi-speedometer2 me-2"></i>Dashboard
+            </a>
+            <a href="#" class="list-group-item list-group-item-action py-2 ripple" id="navProducts">
+                <i class="bi bi-box-seam me-2"></i>Products
+            </a>
+            <a href="#" class="list-group-item list-group-item-action py-2 ripple" id="navUsers">
+                <i class="bi bi-people me-2"></i>Users
+            </a>
+            <a href="#" class="list-group-item list-group-item-action py-2 ripple" id="navOrders">
+                <i class="bi bi-cart me-2"></i>Orders
+            </a>
+            <a href="#" class="list-group-item list-group-item-action py-2 ripple" id="navSettings">
+                <i class="bi bi-gear me-2"></i>Settings
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold text-primary" href="#">ShopEase Admin</a>
+                <form class="d-flex ms-auto me-3">
+                    <input class="form-control me-2" type="search" placeholder="Search..." aria-label="Search">
+                    <button class="btn btn-outline-primary" type="submit"><i class="bi bi-search"></i></button>
+                </form>
+                <ul class="navbar-nav mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item me-3">
+                        <a class="nav-link position-relative" href="#" id="notifBtn">
+                            <i class="bi bi-bell fs-5"></i>
+                            <span class="badge bg-danger position-absolute top-0 start-100 translate-middle p-1 rounded-circle"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="avatar" class="rounded-circle me-2" width="32" height="32">
+                            <span>Admin</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+                            <li><a class="dropdown-item" href="#">Profile</a></li>
+                            <li><a class="dropdown-item" href="#">Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn">Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <button class="btn btn-outline-secondary d-lg-none ms-2" id="sidebarToggle"><i class="bi bi-list"></i></button>
+            </div>
+        </nav>
+
+        <!-- Dashboard Section -->
+        <div class="container-fluid py-4" id="dashboardSection">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card shadow-sm kpi-card text-center">
+                        <div class="card-body">
+                            <i class="bi bi-people fs-2 text-primary"></i>
+                            <h5 class="card-title mt-2">Users</h5>
+                            <p class="card-text fs-4" id="kpiUsers">1,234</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card shadow-sm kpi-card text-center">
+                        <div class="card-body">
+                            <i class="bi bi-currency-dollar fs-2 text-success"></i>
+                            <h5 class="card-title mt-2">Revenue</h5>
+                            <p class="card-text fs-4" id="kpiRevenue">$12,345</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card shadow-sm kpi-card text-center">
+                        <div class="card-body">
+                            <i class="bi bi-cart fs-2 text-warning"></i>
+                            <h5 class="card-title mt-2">Orders</h5>
+                            <p class="card-text fs-4" id="kpiOrders">567</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card shadow-sm kpi-card text-center">
+                        <div class="card-body">
+                            <i class="bi bi-box-seam fs-2 text-info"></i>
+                            <h5 class="card-title mt-2">Products</h5>
+                            <p class="card-text fs-4" id="kpiProducts">89</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Chart Section -->
+            <div class="row mt-4">
+                <div class="col-lg-8">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Sales Overview</h5>
+                            <canvas id="salesChart" height="120"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Recent Activity</h5>
+                            <ul class="list-group list-group-flush" id="activityList">
+                                <li class="list-group-item">New user registered</li>
+                                <li class="list-group-item">Order #1234 placed</li>
+                                <li class="list-group-item">Product "Smart Watch" added</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Data Table -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Orders Table</h5>
+                            <div class="table-responsive">
+                                <table class="table table-striped" id="ordersTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Order ID</th>
+                                            <th>User</th>
+                                            <th>Date</th>
+                                            <th>Status</th>
+                                            <th>Total</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Dummy rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <button class="btn btn-outline-success mt-2" id="exportBtn"><i class="bi bi-download me-2"></i>Export CSV</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Management Section -->
+        <div class="container py-4 d-none" id="productsSection">
+            <h2 class="mb-4">Product Management</h2>
+            <div class="card mb-4">
+                <div class="card-header">Add New Product</div>
+                <div class="card-body">
+                    <form id="addProductForm" class="row g-3">
+                        <div class="col-md-4">
+                            <input type="text" class="form-control" id="productName" placeholder="Product Name" required>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control" id="productDesc" placeholder="Description" required>
+                        </div>
+                        <div class="col-md-2">
+                            <input type="number" class="form-control" id="productPrice" placeholder="Price" required>
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" class="form-control" id="productImage" placeholder="Image URL" required>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select" id="productCategory" required>
+                                <option value="">Category</option>
+                                <option value="men">Men</option>
+                                <option value="women">Women</option>
+                                <option value="kids">Kids</option>
+                                <option value="sport">Sport</option>
+                                <option value="kitchen">Kitchen</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="books">Books</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-success w-100">Add Product</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <h3 class="mb-3">Product List</h3>
+            <div id="adminProductList" class="row"></div>
+        </div>
+
+        <!-- Toasts -->
+        <div class="toast-container position-fixed top-0 end-0 p-3">
+            <div id="mainToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        Success!
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Admin JS -->
+    <script src="admin.js"></script>
+</body>
+</html>

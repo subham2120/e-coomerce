@@ -1,0 +1,38 @@
+body {
+    min-height: 100vh;
+    background: #f8f9fa;
+}
+.sidebar {
+    width: 220px;
+    min-height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1040;
+    transition: left 0.3s;
+}
+.main-content {
+    margin-left: 220px;
+    transition: margin-left 0.3s;
+}
+@media (max-width: 991.98px) {
+    .sidebar {
+        left: -220px;
+    }
+    .sidebar.show {
+        left: 0;
+    }
+    .main-content {
+        margin-left: 0;
+    }
+}
+.kpi-card {
+    border-radius: 1rem;
+    transition: box-shadow 0.2s;
+}
+.kpi-card:hover {
+    box-shadow: 0 4px 16px rgba(34,46,60,0.12);
+}
+.toast-container {
+    z-index: 2000;
+}
